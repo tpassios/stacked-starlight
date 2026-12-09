@@ -636,13 +636,17 @@ main{padding:24px var(--gutter) 56px;min-width:0}
 .al-dots button[aria-current="true"]::before{background:var(--accent);height:16px}
 .al-dots button[aria-current="true"]{height:20px}
 
-.av-steps{position:absolute;left:50%;bottom:16px;translate:-50% 0;z-index:6;width:min(440px,calc(100% - 100px));background:rgba(12,12,11,.92);border:1px solid #2e2e2c;border-radius:14px;padding:10px 14px 12px}
+/* a feature's timeline (1 frame → N, How it grew) sits in its own strip under the photo, never on top of it */
+.av-foot{grid-column:2;grid-row:4;min-width:0;border-top:1px solid #1a1a1a;padding:10px 18px 12px}
+.av-foot[hidden]{display:none}
+.av-steps{display:grid;grid-template-columns:minmax(180px,340px) minmax(240px,420px);gap:2px 32px;justify-content:center;align-items:center}
 .av-steps[hidden]{display:none}
+.av-steps .av-sh{grid-column:1;grid-row:1}.av-steps .av-sn{grid-column:1;grid-row:2;margin-top:2px}
 .av-sh{display:flex;align-items:center;gap:8px}
 .av-sh b{font-size:20px;font-weight:600;letter-spacing:-.01em}
 .av-sh small{color:var(--muted);font-size:13px;margin-right:auto}
 .av-sn{margin:8px 0 0;font-size:12px;line-height:17px;color:#cfcfcb}
-.av-steps .st-stops{margin-top:8px}
+.av-steps .st-stops{grid-column:2;grid-row:1/3;margin:0}
 .av-layer>img.lk{transition:opacity .6s ease;opacity:0;pointer-events:none}
 .lk-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .lk-tiles button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;font-size:11.5px;line-height:14px;color:var(--muted);text-align:center;min-width:0}
@@ -679,10 +683,10 @@ main{padding:24px var(--gutter) 56px;min-width:0}
 .av-hint{position:absolute;left:50%;top:14px;translate:-50% 0;z-index:6;font-size:13px;padding:8px 14px;border-radius:999px;background:rgba(14,14,13,.85);border:1px solid #2e2e2c;color:#ddd;pointer-events:none;transition:opacity .6s;width:max-content;max-width:calc(100% - 32px);text-align:center}
 .av-hint.gone{opacity:0}
 /* viewer: the photo's features as tiles down the side; each feature's own switches sit above the photo */
-.av{grid-template-columns:236px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+.av{grid-template-columns:236px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
 .av-top{grid-column:1/-1;grid-row:1}
 .av-top .av-x{width:auto;height:36px;padding:0 14px 0 8px;border-radius:999px;border:1px solid #3a3a38;display:inline-flex;align-items:center;gap:2px;font-size:13px;color:#eee}
-.av-side{grid-column:1;grid-row:2/4;min-height:0;overflow-y:auto;border-right:1px solid #1a1a1a;padding:14px 10px 18px 12px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin}
+.av-side{grid-column:1;grid-row:2/5;min-height:0;overflow-y:auto;border-right:1px solid #1a1a1a;padding:14px 10px 18px 12px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin}
 .av-here{font-size:12px;color:var(--muted);margin:0 0 0 6px}
 .av-tiles{display:flex;flex-direction:column;gap:4px}
 .ft{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:11px;padding:6px;border-radius:12px;color:#eee;transition:background .2s,box-shadow .2s}
@@ -706,21 +710,25 @@ main{padding:24px var(--gutter) 56px;min-width:0}
 .ft-row .ft-l b{font-size:12.5px;line-height:16px}
 .ft-row .ft-l small{font-size:11px;line-height:14px}
 /* How it grew: versions oldest first, then other looks; shown in place of the photo */
-.av-grew{position:absolute;left:50%;bottom:16px;translate:-50% 0;z-index:6;width:min(700px,calc(100% - 120px));background:rgba(12,12,11,.93);border:1px solid #2e2e2c;border-radius:14px;padding:10px 14px 12px}
+.av-grew{display:grid;grid-template-columns:minmax(180px,280px) minmax(0,auto);gap:4px 24px;width:fit-content;max-width:100%;margin:0 auto;align-items:start}
 .av-grew[hidden]{display:none}
-.av-grew .av-sh b{font-size:18px}
-.gv-line,.gv-looks>div{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
-.gv-line{margin-top:10px}
-.gv-line::-webkit-scrollbar,.gv-looks>div::-webkit-scrollbar{display:none}
-.gv-line button,.gv-looks button{all:unset;cursor:pointer;flex:0 0 auto;width:96px;display:flex;flex-direction:column;gap:2px;font-size:11.5px;line-height:14px;color:var(--muted);text-align:center}
-.gv-looks button{width:78px}
-.gv-line img,.gv-looks img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;border:2px solid transparent;display:block;box-sizing:border-box;margin-bottom:3px}
-.gv-line button[aria-pressed="true"],.gv-looks button[aria-pressed="true"]{color:#fff}
-.gv-line button[aria-pressed="true"] img,.gv-looks button[aria-pressed="true"] img{border-color:var(--accent)}
-.gv-line button:focus-visible img,.gv-looks button:focus-visible img{outline:2px solid #fff;outline-offset:1px}
+.gv-txt{min-width:0}
+.av-grew .av-sh{flex-wrap:wrap;gap:0 8px}
+.av-grew .av-sh b{font-size:17px;line-height:22px}
+.av-grew .av-sh small{order:2;flex-basis:100%;margin:1px 0 0;font-size:12.5px}
+.av-grew .av-sn{margin-top:6px;max-height:51px;overflow-y:auto;font-size:12px;line-height:17px}
+.gv-strip{display:flex;gap:16px;overflow-x:auto;scrollbar-width:thin;min-width:0;padding-bottom:2px}
+.gv-grp{flex:none;display:flex;flex-direction:column;gap:5px}
+.gv-grp+.gv-grp{border-left:1px solid #262624;padding-left:16px}
+.gv-grp>span{font-size:11.5px;line-height:14px;color:var(--muted);margin-left:2px}
+.gv-row{display:flex;gap:6px}
+.gv-row button{all:unset;cursor:pointer;flex:0 0 auto;width:88px;display:flex;flex-direction:column;font-size:11.5px;line-height:14px;color:var(--muted);text-align:center}
+.gv-row button>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gv-row img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;border:2px solid transparent;display:block;box-sizing:border-box;margin-bottom:4px}
+.gv-row button[aria-pressed="true"]{color:#fff}
+.gv-row button[aria-pressed="true"] img{border-color:var(--accent)}
+.gv-row button:focus-visible img{outline:2px solid #fff;outline-offset:1px}
 .gv-w{color:#ddd}.gv-h{color:var(--accent)}
-.gv-looks{margin-top:8px;padding-top:8px;border-top:1px solid #222}
-.gv-looks>span{display:block;font-size:12px;color:var(--muted);margin:0 0 6px 2px}
 .av-layer>img.gv{object-fit:contain;background:#000;transition:opacity .6s ease;opacity:0;pointer-events:none}
 .av-dock{grid-row:2;grid-column:2;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:8px 16px;border-bottom:1px solid #1a1a1a}
 .av-body{grid-row:3;grid-column:2}
@@ -773,7 +781,7 @@ main{padding:24px var(--gutter) 56px;min-width:0}
 }
 @media (prefers-reduced-motion:reduce){.al-hint svg,.hot::after{animation:none}}
 /* signed-out visitors get a sign-in banner along the bottom edge: keep hints and controls above it */
-.guest .al-hint{bottom:58px}.guest .al-txt{padding-bottom:104px}.guest .av-steps{bottom:64px}.guest .zbtns{bottom:64px}.guest .sk-note{bottom:60px}
+.guest .al-hint{bottom:58px}.guest .al-txt{padding-bottom:104px}.guest .av-foot{padding-bottom:64px}.guest .zbtns{bottom:64px}.guest .sk-note{bottom:60px}
 @media (max-width:400px){.top .mtop{gap:6px}.mtop nav#mnav{gap:0}.mtop #mnav a{padding:0 7px}}
 @media (max-width:440px){.top .mtop #mnav{gap:0}.top .mtop #mnav a{padding:0 5px;font-size:13px}}
 @media (max-width:520px){.mtop nav#mnav{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}.mtop nav#mnav::-webkit-scrollbar{display:none}.mtop #mnav a{flex:none}}
@@ -884,7 +892,7 @@ main{padding:24px var(--gutter) 56px;min-width:0}
 .av-top .av-fp:hover{border-color:#6a6a66}.av-top .av-fp:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .av-top .av-fp svg{width:16px;height:16px}
 /* Story and details: a dark reading page inside the viewer, in place of the photo */
-.av-info{grid-row:2/4;grid-column:2;position:relative;min-height:0;z-index:8;background:#000;overflow-y:auto;padding:30px clamp(18px,4vw,48px) 60px;color:#ddd;font-size:15px;line-height:23px}
+.av-info{grid-row:2/5;grid-column:2;position:relative;min-height:0;z-index:8;background:#000;overflow-y:auto;padding:30px clamp(18px,4vw,48px) 60px;color:#ddd;font-size:15px;line-height:23px}
 .av-info[hidden]{display:none}
 .av-info-in{max-width:680px;margin:0 auto}
 .av-info-in h3{font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.02em}
@@ -897,7 +905,7 @@ main{padding:24px var(--gutter) 56px;min-width:0}
 .av-info .kv dt{color:#949494}.av-info .kv dd{margin:0;text-align:left;color:#ddd}
 .av-info .full{display:inline-flex;margin-top:18px}
 @media (max-width:700px){   /* phones: the tiles become a slim row under the title bar */
-  .av{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr)}
+  .av{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto}
   .av-side{grid-column:1;grid-row:2;flex-direction:row;overflow:visible;border-right:0;border-bottom:1px solid #1a1a1a;padding:6px 8px}
   .av-here{display:none}
   .av-tiles{flex:1;min-width:0;flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:4px}
@@ -909,11 +917,16 @@ main{padding:24px var(--gutter) 56px;min-width:0}
   .av-side .ft-l b{white-space:nowrap;font-size:13px}
   .av-dock{grid-column:1;grid-row:3}
   .av-body{grid-column:1;grid-row:4}
-  .av-info{grid-column:1;grid-row:3/5;padding:20px 18px 48px}
-  .av-grew{left:10px;translate:0;width:calc(100% - 76px);padding:8px 10px 10px}
+  .av-info{grid-column:1;grid-row:3/6;padding:20px 18px 48px}
+  .av-foot{grid-column:1;grid-row:5;padding:8px 10px 10px}
+  .av-steps{grid-template-columns:minmax(0,1fr);gap:0}
+  .av-steps .av-sh,.av-steps .av-sn,.av-steps .st-stops{grid-column:1;grid-row:auto}
+  .av-steps .st-stops{margin-top:8px}
+  .av-grew{display:block;width:auto}
   .av-grew .av-sh b{font-size:16px}
-  .av-grew .av-sn{max-height:54px;overflow:auto;font-size:11.5px;line-height:16px}
-  .gv-line button{width:74px}.gv-looks button{width:62px}
+  .av-grew .av-sn{max-height:34px;font-size:11.5px;line-height:16px;margin-top:3px}
+  .gv-strip{margin-top:8px;gap:12px}.gv-grp+.gv-grp{padding-left:12px}
+  .gv-row button{width:72px;font-size:10.5px;line-height:13px}
   .ft-row .ft{width:112px}.ft-row .ft-th{height:58px}
 }
 }
@@ -3034,7 +3047,7 @@ main{padding:24px var(--gutter) 56px;min-width:0}
 
   function render(){
     setChrome();
-    document.documentElement.classList.toggle("guest", !live);
+    document.documentElement.classList.toggle("guest", !live && !FAMILY);   // the sign-in banner only shows on claude.ai, not on the public copy
     if(skyCleanup){ skyCleanup(); skyCleanup = null; }
     if(view.name !== "mosaics" && mz && mz.cleanup){ mz.cleanup(); }
     const keepScroll = view.name === "album" && document.querySelector(".al-log") ? document.querySelector(".al-log").scrollTop : null;
@@ -3872,9 +3885,9 @@ main{padding:24px var(--gutter) 56px;min-width:0}
       <div class="av-t"><b></b><span></span></div>
       <button type="button" class="av-p" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="av-n" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
       <nav class="av-side" aria-label="Everything about this photo"><span class="av-here">Everything about this photo</span><div class="av-tiles"></div></nav>
-      <div class="av-dock"></div><div class="av-body"></div><article class="av-info" aria-label="Story and details" hidden></article>`;
+      <div class="av-dock"></div><div class="av-body"></div><div class="av-foot" hidden></div><article class="av-info" aria-label="Story and details" hidden></article>`;
     document.body.append(v);
-    const body = v.querySelector(".av-body"), dock = v.querySelector(".av-dock"), info = v.querySelector(".av-info"), tiles = v.querySelector(".av-tiles");
+    const body = v.querySelector(".av-body"), foot = v.querySelector(".av-foot"), dock = v.querySelector(".av-dock"), info = v.querySelector(".av-info"), tiles = v.querySelector(".av-tiles");
     // labels, layers and versions load when first shown; the one on screen switches to its full-size copy once you zoom in
     let deep = false;
     const load = im => { if(im && !im.getAttribute("src") && im.dataset.src) im.src = im.dataset.src; return im; };
@@ -3896,7 +3909,7 @@ main{padding:24px var(--gutter) 56px;min-width:0}
       requestAnimationFrame(() => revealIn(tiles.querySelector(`[data-ft="${f}"]`), tiles));
       closeTip(); clearTimeout(stepTimer);
       body.querySelectorAll("img.ov, img.gv").forEach(i => { i.style.opacity = 0; });
-      body.querySelectorAll(".av-steps, .av-grew").forEach(p => { p.hidden = true; });
+      foot.querySelectorAll(".av-steps, .av-grew").forEach(p => { p.hidden = true; }); foot.hidden = true;
       dock.innerHTML = "";
       if(f === "labels"){
         dock.innerHTML = seg([["", "Photo"]].concat(lay.ann ? [["ann", "Labels"]] : [], lay.out ? [["out", "Outlines"]] : []), "Show") + (hots.length ? `<small>Tap a glowing dot for details</small>` : "");
@@ -3906,8 +3919,8 @@ main{padding:24px var(--gutter) 56px;min-width:0}
           + helpBtn("help-starless", `<span class="help"><p><b>Starless:</b> ${esc(LAYER_NOTES.starless)}</p><p><b>Stars only:</b> ${esc(LAYER_NOTES.stars)}</p></span>`, "What do Starless and Stars only mean?");
         showLayer("starless");
       } else dots(false);
-      if(f === "stack"){ const s = body.querySelector(".av-steps"); if(s){ s.hidden = false; body.querySelectorAll("img.stg").forEach(load); setStep(0); } }
-      if(f === "grew"){ const g = body.querySelector(".av-grew"); if(g){ g.hidden = false; setVer(r.image); } }
+      if(f === "stack"){ const s = foot.querySelector(".av-steps"); if(s){ s.hidden = false; foot.hidden = false; body.querySelectorAll("img.stg").forEach(load); setStep(0); } }
+      if(f === "grew"){ const g = foot.querySelector(".av-grew"); if(g){ g.hidden = false; foot.hidden = false; setVer(r.image); } }
       v.classList.toggle("det-on", f === "details");
       if(f === "details"){ info.innerHTML = `<div class="av-info-in">${infoHtml(r)}</div>`; info.hidden = false; info.scrollTop = 0; } else info.hidden = true;
       if(!quiet) history.replaceState(null, "", "#see-" + f + "-" + r.id);
@@ -3917,7 +3930,7 @@ main{padding:24px var(--gutter) 56px;min-width:0}
     // How it grew: earlier versions and other looks shown in place of the photo (different framings are letterboxed)
     let verTimer = 0;
     function setVer(id){
-      const r = list[k], G = versOf(r), all = G.v.concat(G.looks), x = all.find(y => y.id === id) || G.v[G.v.length - 1], p = body.querySelector(".av-grew"), layer = body.querySelector(".av-layer");
+      const r = list[k], G = versOf(r), all = G.v.concat(G.looks), x = all.find(y => y.id === id) || G.v[G.v.length - 1], p = foot.querySelector(".av-grew"), layer = body.querySelector(".av-layer");
       if(!p || !layer) return;
       clearTimeout(verTimer);
       const gv = [...layer.querySelectorAll("img.gv")];
@@ -3935,7 +3948,7 @@ main{padding:24px var(--gutter) 56px;min-width:0}
       p.querySelector(".av-sh b").textContent = x.look ? x.label : x.note || shortCap(x.caption);
       p.querySelector(".av-sh small").textContent = x.look ? "Same data, a different look" : [x.when || (x.id === r.image ? "" : "Earlier"), x.hrs ? n1(x.hrs) + " hr" : ""].filter(Boolean).join(" · ") + (x.id === r.image ? (x.when ? " · " : "") + "the album's photo" : "");
       p.querySelector(".av-sn").textContent = [x.caption, x.note && x.look ? x.note : ""].filter(Boolean).join(" ");
-      revealIn(p.querySelector(`[data-gv="${x.id}"]`), p.querySelector(`[data-gv="${x.id}"]`).parentElement);
+      revealIn(p.querySelector(`[data-gv="${x.id}"]`), p.querySelector(".gv-strip"));
     }
     async function show(j, feat){
       k = (j + list.length) % list.length; const r = list[k];
@@ -3945,16 +3958,17 @@ main{padding:24px var(--gutter) 56px;min-width:0}
       v.querySelector(".av-t span").textContent = `${r.constellation} · ${n1(total(r))} hours spent collecting its light`;
       tiles.innerHTML = featsOf(r).map(x => tileHtml(r, x, false)).join("");
       const gvBtn = (x, cls) => `<button type="button" data-gv="${esc(x.id)}" aria-pressed="false"><img src="${esc(TH(x.id))}" data-fb="${esc(blob(x.id))}" alt="" loading="lazy" decoding="async">${cls === "v"
-        ? `<span class="gv-w">${esc(x.when || (x.id === r.image ? "Now" : "Earlier"))}</span><span class="gv-h">${x.hrs ? n1(x.hrs) + " hr" : "&nbsp;"}</span>` : `<span>${esc(x.label)}</span>`}</button>`;
+        ? `<span class="gv-w">${esc(x.when || (x.id === r.image ? "Now" : "Earlier"))}</span><span class="gv-h">${x.hrs ? n1(x.hrs) + " hr" : "&nbsp;"}</span>` : `<span title="${esc(x.label)}">${esc(x.label)}</span>`}</button>`;
       body.innerHTML = `<div class="av-layer"><img class="base" alt="${esc(r.name)}, photographed by me" src="${esc(blob(r.image))}">${LAYERS.filter(([key]) => lay[key]).map(([key]) => `<img class="ov" data-k="${key}" alt="" data-src="${esc(blob(lay[key]))}" data-full="${lay[key + "Full"] ? esc(blob(lay[key + "Full"])) : ""}">`).join("")}
         ${S.slice(0, -1).map((st,i) => `<img class="ov stg" data-st="${i}" alt="${esc(st.label)}" data-src="${esc(blob(st.id))}">`).join("")}
         ${hots.map((h,i) => `<button type="button" class="hot" style="left:${h.fx*100}%;top:${h.fy*100}%" data-h="${i}" aria-label="${esc(h.label)}" aria-expanded="false"></button>`).join("")}</div>
-        ${S.length ? `<div class="av-steps" hidden><div class="av-sh"><b class="num"></b><small></small>${helpBtn("help-stack", `<span class="help"><p>${esc(STACK_NOTE)}</p></span>`, "What is stacking?", "up")}</div>
-          <div class="st-stops"><span class="st-fill"></span>${S.map((st,i) => `<button type="button" data-si="${i}" aria-pressed="false"><i></i>${esc(Number(st.frames).toLocaleString("en-US"))}</button>`).join("")}</div><p class="av-sn"></p></div>` : ""}
-        <div class="av-grew" hidden><div class="av-sh"><b></b><small></small>${hasLooks ? helpBtn("help-looks", `<span class="help">${LOOKS_NOTE.map(t => `<p>${esc(t)}</p>`).join("")}</span>`, "Why more than one color?", "up") : ""}</div>
-          <p class="av-sn"></p><div class="gv-line" role="group" aria-label="Versions, oldest first">${G.v.map(x => gvBtn(x, "v")).join("")}</div>
-          ${G.looks.length ? `<div class="gv-looks"><span>Other looks of this photo</span><div role="group" aria-label="Other looks">${G.looks.map(x => gvBtn(x, "l")).join("")}</div></div>` : ""}</div>
         <div class="av-hint">${fine() ? "Scroll or pinch to zoom · drag to look around · double-click to zoom in" : "Pinch to zoom · drag to look around · double-tap to zoom in"}</div>`;
+      foot.innerHTML = `${S.length ? `<div class="av-steps" hidden><div class="av-sh"><b class="num"></b><small></small>${helpBtn("help-stack", `<span class="help"><p>${esc(STACK_NOTE)}</p></span>`, "What is stacking?", "up")}</div>
+          <div class="st-stops"><span class="st-fill"></span>${S.map((st,i) => `<button type="button" data-si="${i}" aria-pressed="false"><i></i>${esc(Number(st.frames).toLocaleString("en-US"))}</button>`).join("")}</div><p class="av-sn"></p></div>` : ""}
+        <div class="av-grew" hidden><div class="gv-txt"><div class="av-sh"><b></b><small></small>${hasLooks ? helpBtn("help-looks", `<span class="help">${LOOKS_NOTE.map(t => `<p>${esc(t)}</p>`).join("")}</span>`, "Why more than one color?", "up") : ""}</div>
+          <p class="av-sn"></p></div>
+          <div class="gv-strip"><div class="gv-grp"><span>Versions, oldest first</span><div class="gv-row" role="group" aria-label="Versions, oldest first">${G.v.map(x => gvBtn(x, "v")).join("")}</div></div>
+          ${G.looks.length ? `<div class="gv-grp"><span>Other looks of this photo</span><div class="gv-row" role="group" aria-label="Other looks">${G.looks.map(x => gvBtn(x, "l")).join("")}</div></div>` : ""}</div></div>`;
       setFeat(feat || cur);
       const layer = body.querySelector(".av-layer"), img = layer.querySelector("img.base"), hint = body.querySelector(".av-hint");
       if(!(img.complete && img.naturalWidth)) await new Promise(res => { img.addEventListener("load", res, {once: true}); img.addEventListener("error", res, {once: true}); });
@@ -3967,7 +3981,7 @@ main{padding:24px var(--gutter) 56px;min-width:0}
     // 1 frame -> 16 frames -> finished image, faded in place over the same framing
     let stepTimer = 0;
     function setStep(i){
-      const S = stagesOf(list[k]), steps = body.querySelector(".av-steps"); if(!steps || !S.length) return;
+      const S = stagesOf(list[k]), steps = foot.querySelector(".av-steps"); if(!steps || !S.length) return;
       i = Math.max(0, Math.min(S.length - 1, i));
       // cross-fade without a dip: the incoming step fades in ON TOP while the outgoing one stays fully visible
       // underneath, then the outgoing one is hidden. Going to the final step just fades the top layer away.
@@ -3983,9 +3997,12 @@ main{padding:24px var(--gutter) 56px;min-width:0}
       steps.querySelector(".st-fill").style.width = (i / Math.max(1, S.length - 1) * 66.8) + "%";
       steps.querySelector(".av-sh b").textContent = S[i].label; steps.querySelector(".av-sh small").textContent = S[i].time; steps.querySelector(".av-sn").textContent = S[i].note;
     }
-    body.addEventListener("click", e => {
+    foot.addEventListener("click", e => {
       const si = e.target.closest("[data-si]"); if(si){ setStep(+si.dataset.si); return; }
-      const gv = e.target.closest("[data-gv]"); if(gv){ setVer(gv.dataset.gv); return; }
+      const gv = e.target.closest("[data-gv]"); if(gv) setVer(gv.dataset.gv); });
+    // a plain mouse wheel scrolls the filmstrip sideways when it is wider than the window
+    foot.addEventListener("wheel", e => { const st = e.target.closest(".gv-strip"); if(!st || st.scrollWidth <= st.clientWidth || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return; st.scrollLeft += e.deltaY; e.preventDefault(); }, {passive: false});
+    body.addEventListener("click", e => {
       const b = e.target.closest(".hot"); closeTip(); if(!b) return;
       const h = hotsOf(list[k])[+b.dataset.h]; if(!h) return; b.setAttribute("aria-expanded", "true");
       tip = document.createElement("div"); tip.className = "hot-tip"; tip.innerHTML = `<h4>${esc(h.label)}</h4><div class="s">${esc(h.sub)}</div><p>${esc(h.fact)}</p>`;
